@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15191c">
+  <title>HoopShot | Basketball</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="HoopShot home">
+        <svg class="brand-ball" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="currentColor"/><g stroke="#171a1d" stroke-width="2"><path d="M3 20h34M20 3v34M8 8c15 3 15 21 0 24M32 8c-15 3-15 21 0 24"/></g></svg>
+        <span>Hoop<span class="accent">Shot</span></span>
+      </a>
+      <div class="top-actions">
+        <button id="sound" class="tool-btn" type="button" aria-pressed="true" aria-label="Mute sound">♪ <span>Sound on</span></button>
+        <button id="help" class="tool-btn help-btn" type="button"><span class="help-mark" aria-hidden="true">?</span> How to play</button>
+        <button id="fullscreen" class="tool-btn fullscreen-btn" type="button" aria-label="Enter full screen" title="Full screen"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6m0 6v6h-6M3 15v6h6"/></svg></button>
+      </div>
+    </header>
+    <section class="game-panel" aria-label="Basketball game">
+      <div class="court-header">
+        <div class="arena-title"><span class="court-dot"></span><h1>Basketball court</h1><span id="mode-label">PRO MODE</span></div>
+        <div class="mode-control"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="rookie">Rookie</option><option value="pro" selected>Pro</option><option value="legend">Legend</option><option value="practice">Practice</option></select></div>
+      </div>
+      <section class="scoreboard" aria-label="Live game statistics">
+        <div class="stat primary"><span>Score</span><strong id="score">00</strong><small>Points</small></div>
+        <div class="stat lives-stat"><span>Lives</span><div id="lives" class="life-hearts" role="img" aria-label="3 of 3 lives remaining"><span aria-hidden="true">♥</span><span aria-hidden="true">♥</span><span aria-hidden="true">♥</span></div><small id="lives-label" aria-live="polite">3 left</small></div>
+        <div class="stat"><span>Best score</span><strong id="best">00</strong><small>Personal best</small></div>
+        <div class="stat"><span>Accuracy</span><strong id="accuracy">—</strong><small id="attempts">0 / 0 shots</small></div>
+        <div class="stat"><span>Streak</span><strong id="streak">0<span>×</span></strong><small id="multiplier">Build your combo</small></div>
+      </section>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="court" width="960" height="520" tabindex="0" aria-label="Basketball court. Aim with mouse, touch, or arrow keys. Shoot with Space or by tapping.">Your browser needs HTML canvas to play.</canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div id="overlay-icon" class="overlay-icon" aria-hidden="true">🏀</div>
+            <p id="overlay-kicker" class="eyebrow">READY TO PLAY?</p>
+            <h2 id="overlay-title">Take your shot.</h2>
+            <p id="overlay-copy">Aim ahead of the moving hoop and release at the right moment.</p>
+            <div id="result-stats" class="result-stats" hidden></div>
+            <button id="overlay-action" class="main-btn" type="button">Start game <span>→</span></button>
+            <small id="overlay-hint">Mouse, touch or keyboard</small>
+          </div>
+        </div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </div>
+      <div class="court-footer">
+        <div class="shot-status"><span id="status-dot" class="status-dot"></span><span id="shot-status">Ready to play</span></div>
+        <div class="court-actions"><button id="pause" type="button" class="tool-btn" disabled>Ⅱ <span>Pause</span></button><button id="restart" type="button" class="tool-btn" title="Restart game">↻ <span>Restart</span></button><button id="shoot" class="shoot-btn" type="button" disabled>Shoot <kbd>SPACE</kbd></button></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title">How to play</h2><button id="close-help" class="tool-btn close-btn" type="button" aria-label="Close help">✕</button></div>
+    <p>Score as many baskets as possible before losing all three lives. Every mode has unlimited play time.</p>
+    <section class="help-section"><h3>Quick guide</h3><ol class="guide-list"><li><b>Aim</b><span>Move your mouse or drag your finger on the court. Follow the dotted trajectory.</span></li><li><b>Time your shot</b><span>The hoop moves continuously. Aim where it will be in about one second.</span></li><li><b>Shoot</b><span>Click, release your finger, or press Space to launch the ball.</span></li></ol></section>
+    <section class="help-section"><h3>Scoring system</h3><div class="help-row"><span>Regular basket</span><b>+2 points</b></div><div class="help-row"><span>3 or 4 baskets in a row</span><b>+3 points</b></div><div class="help-row"><span>5 or more in a row</span><b>+4 points</b></div><p>Each missed shot costs one life and resets your streak. Your third total miss ends the game. Successful baskets do not restore lives. Restart or play again to restore all three lives. Your best score is saved separately for each difficulty when browser storage is available.</p></section>
+    <section class="help-section"><h3>Keyboard controls</h3><div class="help-row"><span>Aim left / right</span><span><kbd>←</kbd> <kbd>→</kbd></span></div><div class="help-row"><span>Shoot</span><kbd>Space</kbd></div><div class="help-row"><span>Pause / resume</span><kbd>P</kbd></div></section>
+    <p>Rookie is easiest; Pro is intermediate; Legend moves fastest; Practice has a forgiving hoop and gentle movement. Changing difficulty or restarting resets the round.</p>
+    <button class="main-btn" id="help-done" type="button">Back to game</button>
+  </dialog>
+</body>
+</html>
